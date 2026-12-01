@@ -26,6 +26,9 @@ can try it in under a minute.
 | `get_company` | Full company card by INN in a single call |
 | `get_company_financials` | Multi-year financial history from official tax filings |
 | `get_company_timeline` | Event feed: bankruptcies, inspections, trademarks, official gazette |
+| `check_companies` | Short summary for a list of up to 100 INNs in one call (requires API key) |
+| `get_entrepreneur` | Sole proprietor by 12-digit INN: registry status, SME register, inspections |
+| `get_contract` | Public procurement contract (44-FZ) by registry number: contract number, acceptance and payments |
 | `check_account` | Balance, plan and daily quota (requires API key) |
 
 ## Install
@@ -109,8 +112,8 @@ MCP-совместимом клиенте. Тонкая обёртка над п
 Роспатент, реестры санкций и иноагентов.
 
 **Ключ необязателен:** без него сервер работает в анонимном free-tier
-с пониженным лимитом запросов — попробовать можно сразу. Ключ для повышенных
-лимитов и `check_account` выдаётся в личном кабинете:
+с пониженным лимитом запросов — попробовать можно сразу. Бесплатный ключ (100 запросов
+в сутки, приходит письмом, без карты) нужен для `check_companies` и `check_account`:
 **https://kontragentpro.ru/developers**
 
 ### Инструменты
@@ -121,6 +124,9 @@ MCP-совместимом клиенте. Тонкая обёртка над п
 | `get_company` | Сводная карточка компании одним запросом по ИНН |
 | `get_company_financials` | Многолетняя динамика из ГИР БО ФНС; при её отсутствии — годовой снимок открытых данных ФНС |
 | `get_company_timeline` | Лента событий: банкротства, проверки, иноагенты, ТЗ, Вестник |
+| `check_companies` | Краткая сводка по списку до 100 ИНН одним запросом (нужен ключ) |
+| `get_entrepreneur` | ИП по ИНН (12 цифр): статус по ЕГРИП, реестр МСП, проверки |
+| `get_contract` | Госконтракт 44-ФЗ по реестровому номеру ЕИС: номер договора, приёмка, платежи |
 | `check_account` | Баланс депозита, план, дневная квота (нужен ключ) |
 
 ### Установка
