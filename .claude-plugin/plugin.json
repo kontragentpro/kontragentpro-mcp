@@ -1,0 +1,30 @@
+{
+  "name": "kontragentpro",
+  "version": "0.4.0",
+  "description": "Russian company data by INN for AI assistants: registration and status, financial statements, enforcement proceedings, bankruptcies, inspections and public contracts from official open registries.",
+  "author": {
+    "name": "KontragentPro",
+    "email": "ceo@kontragentpro.ru",
+    "url": "https://kontragentpro.ru"
+  },
+  "homepage": "https://kontragentpro.ru/guides/kak-podklyuchit-mcp-server",
+  "repository": "https://github.com/kontragentpro/kontragentpro-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "russia",
+    "company-data",
+    "due-diligence",
+    "kyb",
+    "osint",
+    "egrul"
+  ],
+  "mcpServers": {
+    "kontragentpro": {
+      "command": "uvx",
+      "args": [
+        "kontragentpro-mcp"
+      ]
+    }
+  }
+}
