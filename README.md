@@ -6,12 +6,12 @@
 [![Python](https://img.shields.io/pypi/pyversions/kontragentpro-mcp.svg)](https://pypi.org/project/kontragentpro-mcp/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Look up Russian companies by INN (tax ID) directly from **Claude Desktop, Cursor**
+Look up Russian companies by name or INN (tax ID) directly from **Claude Desktop, Cursor**
 and any MCP-compatible client. A thin wrapper over the public
 [KontragentPro API v2](https://kontragentpro.ru/api/v2/docs), serving data from
 Russian open registries: EGRUL (company registry), Federal Tax Service financial
-statements, bankruptcy register, state inspections, trademarks, sanctions and
-foreign-agent lists.
+statements, enforcement proceedings (FSSP), bankruptcy register, public procurement
+contracts (EIS), state inspections, licences, trademarks, sanctions and foreign-agent lists.
 
 **Works without an API key** — anonymous free tier is enabled by default, so you
 can try it in under a minute.
@@ -22,14 +22,15 @@ can try it in under a minute.
 
 | Tool | What it does |
 |---|---|
+| `find_company` | Find a company by name when the INN is unknown: INN, OGRN, status, region and how exactly the name matched |
 | `search_companies` | Filter legal entities by annual income (FNS open data), region, industry code, headcount, bankruptcy status |
 | `get_company` | Full company card by INN in a single call |
 | `get_company_financials` | Multi-year financial history from official tax filings |
 | `get_company_timeline` | Event feed: bankruptcies, inspections, trademarks, official gazette |
 | `check_companies` | Short summary for a list of up to 100 INNs in one call (requires API key) |
-| `get_entrepreneur` | Sole proprietor by 12-digit INN: registry status, SME register, inspections |
-| `get_contract` | Public procurement contract (44-FZ) by registry number: contract number, acceptance and payments |
-| `check_account` | Balance, plan and daily quota (requires API key) |
+| `get_entrepreneur` | Sole proprietor by 12-digit INN: registry status, SME register, inspections (requires API key) |
+| `get_contract` | Public procurement contract (44-FZ) by registry number: contract number, acceptance and payments (requires API key) |
+| `check_account` | Plan, daily limit and today's usage for your key (requires API key) |
 
 ## Install
 
@@ -80,7 +81,7 @@ add `"env": {"KONTRAGENTPRO_API_KEY": "your_key"}`.
 > "Check the company with INN 7736207543 and show its revenue over the last 5 years"
 
 The client calls `get_company` and `get_company_financials`, returning the company
-card and the financial series.
+card and the financial series. With a name instead of an INN it calls `find_company` first.
 
 ## Environment variables
 
@@ -94,10 +95,12 @@ Get a free key at **https://kontragentpro.ru/developers**.
 
 ## Data sources
 
-All data comes from official Russian open registries — EGRUL/EGRIP, the Federal
-Tax Service (financial statements, tax regimes), the federal bankruptcy register,
-the Prosecutor General's inspection registry, Rospatent trademarks, and public
-sanctions lists. Each block on a company card carries its source and retrieval date.
+Data comes from Russian open registries — EGRUL/EGRIP, the Federal Tax Service
+(financial statements, tax regimes), FSSP enforcement proceedings, the federal
+bankruptcy register, EIS procurement contracts, the Prosecutor General's inspection
+registry, licence registries and Rospatent trademarks; earlier financial years come
+from the open RFSD dataset (CC BY 4.0), sanctions from OpenSanctions. Each block on
+a company card names its source.
 
 ---
 
@@ -105,29 +108,32 @@ sanctions lists. Each block on a company card carries its source and retrieval d
 
 ## По-русски
 
-Проверка российских контрагентов по ИНН прямо в **Claude Desktop, Cursor** и любом
+Проверка российских контрагентов по названию или ИНН прямо в **Claude Desktop, Cursor** и любом
 MCP-совместимом клиенте. Тонкая обёртка над публичным
 [API KontragentPro v2](https://kontragentpro.ru/api/v2/docs) — данные из открытых
-реестров: ЕГРЮЛ, ФНС (ГИР БО и открытые данные), ЕФРСБ (банкротства), Генпрокуратура (проверки),
-Роспатент, реестры санкций и иноагентов.
+реестров: ЕГРЮЛ, ФНС (ГИР БО и открытые данные), ФССП (исполнительные производства), ЕФРСБ
+(банкротства), ЕИС (госконтракты), Генпрокуратура (проверки), реестры лицензий, Роспатент,
+реестры санкций и иноагентов.
 
 **Ключ необязателен:** без него сервер работает в анонимном free-tier
 с пониженным лимитом запросов — попробовать можно сразу. Бесплатный ключ (100 запросов
-в сутки, приходит письмом, без карты) нужен для `check_companies` и `check_account`:
+в сутки, приходит письмом, без карты) нужен для `check_companies`, `get_entrepreneur`,
+`get_contract` и `check_account`:
 **https://kontragentpro.ru/developers**
 
 ### Инструменты
 
 | Инструмент | Что делает |
 |---|---|
+| `find_company` | Поиск компании по названию, когда ИНН неизвестен: ИНН, ОГРН, статус, регион и точность совпадения |
 | `search_companies` | Подбор списка ЮЛ по фильтрам: годовой доход (открытые данные ФНС), регион, ОКВЭД, штат, статус банкротства |
 | `get_company` | Сводная карточка компании одним запросом по ИНН |
-| `get_company_financials` | Многолетняя динамика из ГИР БО ФНС; при её отсутствии — годовой снимок открытых данных ФНС |
+| `get_company_financials` | Динамика с 2011 года: ГИР БО ФНС и открытый набор RFSD; при их отсутствии — годовой снимок открытых данных ФНС |
 | `get_company_timeline` | Лента событий: банкротства, проверки, иноагенты, ТЗ, Вестник |
 | `check_companies` | Краткая сводка по списку до 100 ИНН одним запросом (нужен ключ) |
-| `get_entrepreneur` | ИП по ИНН (12 цифр): статус по ЕГРИП, реестр МСП, проверки |
-| `get_contract` | Госконтракт 44-ФЗ по реестровому номеру ЕИС: номер договора, приёмка, платежи |
-| `check_account` | Баланс депозита, план, дневная квота (нужен ключ) |
+| `get_entrepreneur` | ИП по ИНН (12 цифр): статус по ЕГРИП, реестр МСП, проверки (нужен ключ) |
+| `get_contract` | Госконтракт 44-ФЗ по реестровому номеру ЕИС: номер договора, приёмка, платежи (нужен ключ) |
+| `check_account` | План, дневной лимит и его использование по ключу (нужен ключ) |
 
 ### Установка
 
