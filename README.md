@@ -6,6 +6,8 @@
 [![Python](https://img.shields.io/pypi/pyversions/kontragentpro-mcp.svg)](https://pypi.org/project/kontragentpro-mcp/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![kontragentpro/kontragentpro-mcp MCP server](https://glama.ai/mcp/servers/kontragentpro/kontragentpro-mcp/badges/score.svg)](https://glama.ai/mcp/servers/kontragentpro/kontragentpro-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-kontragentpro-kontragentpro-mcp-63836e2f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-kontragentpro-kontragentpro-mcp-63836e2f)
+
 
 Look up Russian companies by name or INN (tax ID) directly from **Claude Desktop, Cursor**
 and any MCP-compatible client. A thin wrapper over the public
