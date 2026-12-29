@@ -5,6 +5,7 @@
 [![PyPI](https://img.shields.io/pypi/v/kontragentpro-mcp.svg)](https://pypi.org/project/kontragentpro-mcp/)
 [![Python](https://img.shields.io/pypi/pyversions/kontragentpro-mcp.svg)](https://pypi.org/project/kontragentpro-mcp/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![kontragentpro/kontragentpro-mcp MCP server](https://glama.ai/mcp/servers/kontragentpro/kontragentpro-mcp/badges/score.svg)](https://glama.ai/mcp/servers/kontragentpro/kontragentpro-mcp)
 
 Look up Russian companies by name or INN (tax ID) directly from **Claude Desktop, Cursor**
 and any MCP-compatible client. A thin wrapper over the public
@@ -14,7 +15,7 @@ statements, enforcement proceedings (FSSP), bankruptcy register, public procurem
 contracts (EIS), state inspections, licences, trademarks, sanctions and foreign-agent lists.
 
 **Works without an API key** — anonymous free tier is enabled by default, so you
-can try it in under a minute.
+can try it in under a minute. Connect by URL, `https://kontragentpro.ru/mcp`, or run the package locally.
 
 *Русское описание — [ниже](#по-русски).*
 
@@ -31,6 +32,37 @@ can try it in under a minute.
 | `get_entrepreneur` | Sole proprietor by 12-digit INN: registry status, SME register, inspections (requires API key) |
 | `get_contract` | Public procurement contract (44-FZ) by registry number: contract number, acceptance and payments (requires API key) |
 | `check_account` | Plan, daily limit and today's usage for your key (requires API key) |
+
+## Connect by URL
+
+The same server is hosted at **`https://kontragentpro.ru/mcp`** (Streamable HTTP), nothing to install.
+Five of the nine tools work without a key; a [free key](https://kontragentpro.ru/developers) opens
+the other four and gives you a quota of your own.
+
+**Claude** (web and Desktop): `Customize → Connectors → + → Add custom connector`, paste the URL.
+
+**Claude Code** (the header is optional):
+
+```bash
+claude mcp add --transport http kontragentpro https://kontragentpro.ru/mcp \
+  --header "Authorization: Bearer your_key"
+```
+
+**Cursor**, `~/.cursor/mcp.json` (in `.mcp.json` for VS Code and Claude Code add `"type": "http"`):
+
+```json
+{
+  "mcpServers": {
+    "kontragentpro": {
+      "url": "https://kontragentpro.ru/mcp",
+      "headers": { "Authorization": "Bearer your_key" }
+    }
+  }
+}
+```
+
+If a client accepts nothing but a URL, append the key — `https://kontragentpro.ru/mcp?key=your_key` —
+and treat that URL as a password.
 
 ## Install
 
@@ -134,6 +166,18 @@ MCP-совместимом клиенте. Тонкая обёртка над п
 | `get_entrepreneur` | ИП по ИНН (12 цифр): статус по ЕГРИП, реестр МСП, проверки (нужен ключ) |
 | `get_contract` | Госконтракт 44-ФЗ по реестровому номеру ЕИС: номер договора, приёмка, платежи (нужен ключ) |
 | `check_account` | План, дневной лимит и его использование по ключу (нужен ключ) |
+
+### Подключение по адресу
+
+Тот же сервер работает по адресу **`https://kontragentpro.ru/mcp`** (Streamable HTTP), ставить ничего
+не нужно. Пять инструментов из девяти отвечают без ключа, с бесплатным ключом — все. Ключ передают
+в заголовке `Authorization: Bearer ваш_ключ`; если программа принимает только адрес, его дописывают
+в конец: `https://kontragentpro.ru/mcp?key=ваш_ключ`. Где указать адрес в Claude, Cursor, VS Code,
+ChatGPT, n8n и Yandex AI Studio — в таблице на https://kontragentpro.ru/mcp
+
+```bash
+claude mcp add --transport http kontragentpro https://kontragentpro.ru/mcp
+```
 
 ### Установка
 

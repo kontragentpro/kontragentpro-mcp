@@ -3,8 +3,17 @@
   "name": "io.github.kontragentpro/kontragentpro-mcp",
   "title": "KontragentPro",
   "description": "Russian company data by INN: registry, financials, bankruptcy, bailiffs, state contracts, sanctions",
-  "version": "0.5.0",
-  "websiteUrl": "https://kontragentpro.ru",
+  "version": "0.5.1",
+  "websiteUrl": "https://kontragentpro.ru/mcp",
+  "icons": [
+    {
+      "src": "https://kontragentpro.ru/static/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/kontragentpro/kontragentpro-mcp",
     "source": "github",
@@ -27,6 +36,20 @@
           "isRequired": false,
           "isSecret": true,
           "format": "string"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kontragentpro.ru/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <API key>. Optional: five of the nine tools work without a key. Free key: https://kontragentpro.ru/developers",
+          "isRequired": false,
+          "isSecret": true
         }
       ]
     }
